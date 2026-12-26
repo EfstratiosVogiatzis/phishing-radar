@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phishing Radar Europa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF4FB;--panel:#FFFFFF;--line:#9DB9DA;--text:#0B1F3A;--muted:#3E5A7E;--accent:#0B6FB8;--warn:#9A5400;--land:#D3E2F2;--ctx:#E3EBF4;--grid:rgba(11,111,184,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1F3A;--panel:#0E2646;--line:#2D5F8F;--text:#E6F0FF;--muted:#9DB6D6;--accent:#5CC8FF;--warn:#FFB454;--land:#14355F;--ctx:#0F2848;--grid:rgba(92,200,255,.08);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1F3A;--panel:#0E2646;--line:#2D5F8F;--text:#E6F0FF;--muted:#9DB6D6;--accent:#5CC8FF;--warn:#FFB454;--land:#14355F;--ctx:#0F2848;--grid:rgba(92,200,255,.08);color-scheme:dark}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--text);font:15px/1.45 system-ui,sans-serif}
+.h{font-family:'Space Grotesk',system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.logo{font-weight:700;font-size:22px;letter-spacing:.04em}
+.mu{color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--warn);margin-right:6px;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.note{border:1px solid var(--warn);padding:10px 14px;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{border:1px solid var(--line);background:var(--panel);padding:16px;min-width:0}
+h2{margin:0 0 12px;font-size:16px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--text);padding:0 14px;height:44px;font:inherit;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+#map{width:100%;height:auto;display:block}
+.ct{fill:var(--land);stroke:var(--line);stroke-width:.7;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .4s}
+.ctx{fill:var(--ctx);cursor:default;stroke-width:.5}
+.ct.on{fill:var(--accent);stroke:var(--accent)}
+.ct:focus-visible{outline:2px solid var(--warn);outline-offset:1px}
+.lbl{pointer-events:none;font:600 10px system-ui,sans-serif;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:2.5px;text-anchor:middle}
+.pulse{fill:none;stroke:var(--warn);stroke-width:2;animation:pl 1.2s ease-out forwards}
+@keyframes pl{from{r:2px;opacity:1}to{r:18px;opacity:0}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.pulse{display:none}}
+.big{font-weight:700;font-size:72px;line-height:1;color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.kpi{border:1px solid var(--line);background:var(--panel);padding:14px}
+.kpi b{display:block;font-size:26px;margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.row>span:first-child{flex:0 0 150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{flex:1;height:12px;background:var(--land)}
+.fill{height:12px;background:var(--accent)}
+.tr{display:flex;align-items:flex-end;gap:6px;height:150px}
+.tc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px}
+.tb{width:100%;background:var(--accent);margin:3px 0}
+.tw{max-height:360px;overflow:auto}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:500;color:var(--muted);padding:8px}
+td{padding:9px 8px;border-top:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0}
+.fi{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+code{font-family:ui-monospace,monospace;word-break:break-all}
+.src{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.arc{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 5;animation:arc 2.6s linear forwards}
+@keyframes arc{0%{stroke-dashoffset:44;opacity:0}10%{opacity:.95}80%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.org{font:600 11px system-ui,sans-serif;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.orgd{fill:var(--warn)}
+.ah{fill:var(--warn)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo h">PHISHING RADAR EUROPA</div><div class="mu"><span class="dot"></span>LIVE · <span id="clock"></span></div></header>
+<div class="note" id="note">Daten werden geladen …</div>
+<div class="grid">
+<section class="card">
+<h2>1. Länder wählen</h2>
+<div class="chips"><button type="button" class="chip" id="all">Ganz Europa</button><button type="button" class="chip" id="dach">DACH</button><button type="button" class="chip" id="none">Auswahl löschen</button><button type="button" class="chip" id="arcs" aria-pressed="true">Angriffswege: an</button><button type="button" class="chip" id="susp" aria-pressed="false">Verdachtsfälle (CT, experimentell): aus</button></div>
+<svg id="map" viewBox="0 0 720 800" role="group" aria-label="Europakarte, Länder anklicken zum Wählen"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs><g id="gc"></g><g id="ga"></g><g id="go"></g><g id="gl"></g><g id="pl"></g></svg>
+<div id="hover" class="mu" style="min-height:22px;margin-top:8px">Tippe ein Land an, um es zu wählen.</div>
+<div class="mu" style="font-size:12px;margin-top:4px">Je kräftiger das Blau, desto mehr neue Funde heute. Graue Länder werden nicht gescannt. Pfeile führen vom Hosting-Standort der Phishing-Seite zum angegriffenen Land.</div>
+</section>
+<div class="col">
+<div class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:18px"><div class="big h" id="total">0</div><div style="flex:1;min-width:190px"><h1 class="h" style="margin:0 0 4px;font-size:22px;font-weight:500">neue Phishing-Domains heute</h1><div class="mu" id="selinfo"></div></div></div>
+<div class="kpis">
+<div class="kpi"><span class="mu">Neue Domains, 7 Tage</span><b class="h" id="k7">0</b></div>
+<div class="kpi"><span class="mu">Ø Lebensdauer (Näherung)</span><b class="h" id="kl">0</b></div>
+<div class="kpi"><span class="mu">Überwachte Marken</span><b class="h" id="kb">0</b></div>
+<div class="kpi"><span class="mu">Gewählte Länder</span><b class="h" id="kc">0</b></div>
+</div>
+<div class="card"><h2>Neue Domains pro Tag, letzte 7 Tage</h2><div class="tr" id="trend"></div></div>
+<div class="card"><h2>Meistkopierte Marken heute</h2><div id="brands"></div></div>
+<div class="card"><h2>Herkunft der Angriffe (Hosting-Standort)</h2><div id="orig"></div><div class="mu" style="font-size:12px;margin-top:8px">Standort des Servers, auf dem die Phishing-Seite liegt, nicht der Absender der E-Mails.</div></div>
+</div>
+</div>
+<section class="card"><h2>2. Was in den gewählten Ländern gescannt wird</h2>
+<div class="tw"><table><thead><tr><th>Land</th><th>Überwachte Marken</th><th>Domain-Endung</th><th>Neue Domains heute</th><th>Ø Lebensdauer</th><th>Top-Marke heute</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<div class="two">
+<section class="card"><h2>Live-Funde</h2><ul id="feed" aria-live="off"></ul></section>
+<section class="card"><h2>Quellen (europaweit, passiv)</h2><div id="srcs"></div><div class="mu" style="font-size:13px;margin-top:10px">Methodik: Es werden nur öffentliche Listen gelesen und DNS-Abfragen gemacht. Es werden keine fremden Netzwerke überwacht, keine Webseiten aufgerufen und nur Hostnamen gespeichert. Gezählt werden neu entdeckte Domains, nicht versendete E-Mails. Hosting-Standort ist der Serverstandort, nicht der Absender; Cloudflare-Adressen werden als «Cloudflare (CDN)» ausgewiesen, weil dahinter der echte Server verborgen bleibt. Die Zuordnung zum Zielland ist eine Heuristik aus Markenname und Länderendung.<br>Daten: OpenPhish Community Feed (nicht kommerziell), Phishing.Database (MIT). Verdachtsfälle: neue Domains aus Zertifikats-Transparenz-Logs (via crt.sh), deren Name eine Marke enthält; nicht bestätigt und abschaltbar. <a href="https://db-ip.com">IP Geolocation by DB-IP</a>.</div></section>
+</div>
+</div>
+<script>
+(async function(){
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const fmt=n=>n.toLocaleString('de-CH');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?'vor '+s+' s':s<3600?'vor '+Math.floor(s/60)+' min':'vor '+Math.floor(s/3600)+' h';};
+let MAP,META;
+try{[MAP,META]=await Promise.all([fetch('/static/map.json').then(r=>r.json()),fetch('/api/meta').then(r=>r.json())]);}
+catch(e){$('#note').textContent='API nicht erreichbar. Läuft der Server? (uvicorn radar.api:app)';return;}
+const CI={},NAME={},CEN={},SEL=[];
+META.countries.forEach(c=>{CI[c.code]=c;});
+MAP.forEach(m=>{NAME[m.c]=m.n;CEN[m.c]=[m.x,m.y];if(m.s&&CI[m.c])SEL.push(m.c);});
+const OFF={US:[14,300,'Nordamerika','s'],AS:[706,480,'Asien','e'],AF:[330,786,'Afrika','s'],OT:[30,740,'Übrige Welt','s'],CDN:[30,640,'Cloudflare (CDN)','s']};
+const OLAB={US:'Nordamerika',AS:'Asien',AF:'Afrika',OT:'Übrige Welt',CDN:'Cloudflare (CDN)'};
+const AS=new Set('CN HK JP KR IN SG TH VN ID MY PH PK BD IR IQ AE SA IL KZ TW LK NP KH MN GE AM AZ UZ'.split(' '));
+const AF=new Set('ZA NG EG MA DZ TN KE GH ET TZ UG SN CI CM AO'.split(' '));
+const originKey=c=>{if(!c)return null;if(c==='CDN')return 'CDN';if(CEN[c])return c;if(c==='US'||c==='CA'||c==='MX')return 'US';if(AS.has(c))return 'AS';if(AF.has(c))return 'AF';return 'OT';};
+const onm=k=>NAME[k]||OLAB[k]||k;
+const Z={today:0,week:[0,0,0,0,0,0],life_h:null,life_n:0,brands:{},origins:{}};
+let D={countries:{},sources:[],total_today_all:0,unattributed_today:0,generated:0};
+let FEED=[],lastId=0,ARCS=true,SUSP=false;
+const cd=c=>D.countries[c]||Z;
+const sel=new Set(['CH','DE','AT','FR','IT'].filter(c=>CI[c]));
+const gc=$('#gc'),gl=$('#gl'),pl=$('#pl'),paths={},labels={};
+function hover(c){$('#hover').textContent=NAME[c]+' · '+fmt(cd(c).today)+' neue Domains heute · '+(sel.has(c)?'gewählt':'nicht gewählt');}
+function toggle(c){if(sel.has(c))sel.delete(c);else sel.add(c);hover(c);render();}
+MAP.forEach(m=>{
+ const p=document.createElementNS(NS,'path');p.setAttribute('d',m.d);p.setAttribute('class','ct'+(m.s?'':' ctx'));
+ if(m.s&&CI[m.c]){
+  p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',m.n);
+  p.addEventListener('click',()=>toggle(m.c));
+  p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(m.c);}});
+  p.addEventListener('mouseenter',()=>hover(m.c));p.addEventListener('focus',()=>hover(m.c));
+  paths[m.c]=p;
+  const t=document.createElementNS(NS,'text');t.setAttribute('class','lbl');t.setAttribute('x',m.x);t.setAttribute('y',m.y+3);t.textContent=m.c;labels[m.c]=t;gl.appendChild(t);
+ }
+ gc.appendChild(p);
+});
+function pulse(c){
+ if(RM||!CEN[c])return;
+ const e=document.createElementNS(NS,'circle');e.setAttribute('class','pulse');e.setAttribute('cx',CEN[c][0]);e.setAttribute('cy',CEN[c][1]);
+ pl.appendChild(e);setTimeout(()=>e.remove(),1300);
+}
+function arc(o,c){
+ if(!o||!ARCS||RM||!sel.has(c)||o===c||$('#ga').childElementCount>40)return;
+ const a=OFF[o]||CEN[o],b=CEN[c];if(!a||!b)return;
+ const dx=b[0]-a[0],dy=b[1]-a[1];
+ const mx=(a[0]+b[0])/2-dy*.22,my=(a[1]+b[1])/2+dx*.22;
+ const p=document.createElementNS(NS,'path');
+ p.setAttribute('d','M'+a[0]+' '+a[1]+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+b[0]+' '+b[1]);
+ p.setAttribute('class','arc');p.setAttribute('marker-end','url(#ah)');
+ $('#ga').appendChild(p);setTimeout(()=>p.remove(),2700);
+}
+Object.keys(OFF).forEach(k=>{const v=OFF[k];const d=document.createElementNS(NS,'circle');d.setAttribute('class','orgd');d.setAttribute('cx',v[0]);d.setAttribute('cy',v[1]);d.setAttribute('r',5);const t=document.createElementNS(NS,'text');t.setAttribute('class','org');t.setAttribute('x',v[0]+(v[3]==='e'?-10:10));t.setAttribute('y',v[1]+4);t.setAttribute('text-anchor',v[3]==='e'?'end':'start');t.textContent=v[2];$('#go').append(d,t);});
+$('#arcs').onclick=function(){ARCS=!ARCS;this.setAttribute('aria-pressed',ARCS?'true':'false');this.textContent='Angriffswege: '+(ARCS?'an':'aus');if(!ARCS)$('#ga').innerHTML='';};
+$('#all').onclick=()=>{SEL.forEach(c=>sel.add(c));render();};
+$('#dach').onclick=()=>{sel.clear();['CH','DE','AT'].forEach(c=>sel.add(c));render();};
+$('#none').onclick=()=>{sel.clear();render();};
+$('#susp').onclick=function(){SUSP=!SUSP;this.setAttribute('aria-pressed',SUSP?'true':'false');this.textContent='Verdachtsfälle (CT, experimentell): '+(SUSP?'an':'aus');FEED=[];lastId=0;loadStats();loadFeed();};
+const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const bars=(rows)=>{const m=rows.length?rows[0][1]:1;return rows.map(x=>'<div class="row"><span>'+x[0]+'</span><div class="trk"><div class="fill" style="width:'+Math.max(2,Math.round(100*x[1]/Math.max(m,1)))+'%"></div></div><span style="flex:0 0 38px;text-align:right">'+x[1]+'</span></div>').join('')||'<div class="mu">Noch keine Daten.</div>';};
+function render(){
+ const A=[...sel].sort((a,b)=>cd(b).today-cd(a).today);
+ const total=A.reduce((n,c)=>n+cd(c).today,0);
+ $('#total').textContent=fmt(total);
+ $('#selinfo').textContent=!A.length?'Kein Land gewählt':A.length===SEL.length?'ganz Europa, '+A.length+' Länder':A.length+(A.length===1?' Land: ':' Länder: ')+(A.length<=6?A.join(', '):A.slice(0,6).join(', ')+' …');
+ const ln=A.reduce((n,c)=>n+cd(c).life_n,0);
+ $('#k7').textContent=fmt(A.reduce((n,c)=>n+cd(c).week.reduce((a,x)=>a+x,0)+cd(c).today,0));
+ $('#kl').textContent=ln>=10?Math.round(A.reduce((n,c)=>n+(cd(c).life_h||0)*cd(c).life_n,0)/ln)+' h':'–';
+ $('#kb').textContent=fmt(A.length?A.reduce((n,c)=>n+CI[c].brands-CI[c].global,0)+CI[A[0]].global:0);
+ $('#kc').textContent=A.length;
+ const mx=Math.max(1,...SEL.map(c=>cd(c).today));
+ SEL.forEach(c=>{const p=paths[c],on=sel.has(c);p.setAttribute('class','ct'+(on?' on':''));p.setAttribute('aria-pressed',on?'true':'false');p.style.fillOpacity=on?(.3+.65*cd(c).today/mx).toFixed(2):'1';labels[c].style.display=on?'':'none';});
+ $('#tb').innerHTML=A.length?A.map(c=>{const s=cd(c);const tb=Object.entries(s.brands).sort((a,b)=>b[1]-a[1])[0];return '<tr><td>'+CI[c].name+'</td><td>'+CI[c].brands+'</td><td>'+(CI[c].tld?'.'+CI[c].tld:'–')+'</td><td><b>'+fmt(s.today)+'</b></td><td>'+(s.life_h!=null&&s.life_n>=3?Math.round(s.life_h)+' h':'–')+'</td><td>'+(tb?tb[0]:'–')+'</td></tr>';}).join(''):'<tr><td colspan="6" class="mu">Wähle ein Land auf der Karte.</td></tr>';
+ $('#feed').innerHTML=FEED.filter(f=>sel.has(f.target)).slice(0,12).map(f=>'<li class="fi"><span class="mu">'+ago(f.first_seen*1000)+'</span><b>'+f.target+'</b><span>'+(f.brand||'Marke unbekannt')+(f.kind==='suspect'?' · Verdacht':'')+'</span><code>'+f.host+'</code><span class="mu">'+f.source+' · Hosting: '+(f.host_country?onm(originKey(f.host_country)):'wird ermittelt')+'</span></li>').join('')||'<li class="mu">Noch keine Funde für die Auswahl.</li>';
+ const bl=[],oc={};
+ A.forEach(c=>{const s=cd(c);for(const b in s.brands)bl.push([b+' ('+c+')',s.brands[b]]);for(const k in s.origins){const o=originKey(k);oc[o]=(oc[o]||0)+s.origins[k];}});
+ $('#brands').innerHTML=bars(bl.sort((a,b)=>b[1]-a[1]).slice(0,8));
+ $('#orig').innerHTML=bars(Object.keys(oc).map(k=>[onm(k),oc[k]]).sort((a,b)=>b[1]-a[1]).slice(0,7));
+ const tr=[];for(let k=0;k<6;k++)tr.push(A.reduce((n,c)=>n+cd(c).week[k],0));tr.push(total);
+ const tm=Math.max.apply(null,tr.concat([1]));
+ $('#trend').innerHTML=tr.map((v,k)=>'<div class="tc"><span>'+fmt(v)+'</span><div class="tb" style="height:'+Math.round(100*v/tm)+'px;'+(k===6?'background:var(--warn)':'')+'"></div><span class="mu">'+(k===6?'Heute':DAYS[new Date(Date.now()-(6-k)*864e5).getDay()])+'</span></div>').join('');
+ $('#srcs').innerHTML=(D.sources.length?D.sources.map(s=>'<div class="src"><span>'+s.name+'</span><span class="mu">'+(s.ts?(s.ok?'aktiv':'Fehler')+' · '+ago(s.ts*1000)+(s.ok?' · '+fmt(s.total||0)+' Einträge':''):'noch kein Lauf')+'</span></div>').join(''):'<div class="mu">Noch kein Collector-Lauf.</div>')+'<div class="src"><span>Hosting-Standort</span><span class="mu">DNS + DB-IP Lite</span></div>';
+ $('#note').textContent=D.generated?(D.total_today_all?'Heute '+fmt(D.total_today_all)+' neue Domains erfasst, '+fmt(D.total_today_all-D.unattributed_today)+' davon einem europäischen Land zugeordnet.'+(SUSP?' Enthält Verdachtsfälle aus Zertifikats-Logs, die nicht bestätigt sind.':''):'Noch keine neuen Domains heute. Der erste Lauf legt nur die Ausgangsbasis an.'):'Daten werden geladen …';
+ $('#clock').textContent=new Date().toLocaleTimeString('de-CH');
+}
+async function loadStats(){try{D=await(await fetch('/api/stats?suspects='+(SUSP?1:0))).json();render();}catch(e){}}
+async function loadFeed(){try{const j=await(await fetch('/api/feed?limit=80&suspects='+(SUSP?1:0))).json();const fresh=lastId?j.items.filter(x=>x.id>lastId):[];FEED=j.items;if(j.items.length)lastId=Math.max(lastId,j.items[0].id);fresh.slice(0,8).forEach((x,i)=>setTimeout(()=>{pulse(x.target);arc(originKey(x.host_country),x.target);},i*450));if(fresh.length)loadStats();render();}catch(e){}}
+render();loadStats();loadFeed();
+setInterval(loadStats,30000);setInterval(loadFeed,10000);setInterval(render,1000);
+})();
+</script>
+</body>
+</html>
